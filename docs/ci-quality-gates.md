@@ -89,7 +89,7 @@ Tagged releases build `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` indepen
 
 Release SBOM generation is fail-closed. The workflow downloads the reviewed Linux x64 Syft `1.42.3` archive with bounded retries, verifies the archive against the SHA-256 digest committed in the workflow, and only then extracts and executes Syft. Each runtime gets one explicit `${artifact}.spdx.json`; Kioku does not rely on `anchore/sbom-action` auto-download or auto-upload behavior in the release path.
 
-`sigstore/cosign-installer@v4.1.0` installs Cosign using its verified bootstrap flow and retrying downloads. Each runtime binary and its SPDX JSON SBOM are signed independently. The release artifact set therefore requires the binary, certificate, signature, SBOM, SBOM certificate, and SBOM signature for every RID. These controls must not use `continue-on-error`.
+`sigstore/cosign-installer@v4.1.3` installs Cosign using its verified bootstrap flow and retrying downloads. Each runtime binary and its SPDX JSON SBOM are signed independently. The release artifact set therefore requires the binary, certificate, signature, SBOM, SBOM certificate, and SBOM signature for every RID. These controls must not use `continue-on-error`.
 
 `node scripts/validate-release-documentation.mjs` statically protects this contract: it verifies the reviewed Syft version/digest, retry flags, digest verification, explicit per-RID SBOM output, current Cosign installer, non-fail-fast matrix behavior, and absence of the retired implicit `anchore/sbom-action` release path.
 
